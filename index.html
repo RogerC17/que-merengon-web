@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>¡Qué Merengón! · Capas de felicidad · Manizales</title>
+    <meta name="description" content="Merengones artesanales en Manizales: suspiro crocante, crema y fruta fresca cortada cada mañana. Arma tu pedido y envíalo por WhatsApp." />
+    <meta name="theme-color" content="#53283C" />
+    <meta property="og:title" content="¡Qué Merengón! · La marca más antojable de Manizales" />
+    <meta property="og:description" content="Capas de felicidad: merengones, ensaladas de frutas, obleas, fresas con crema y malteadas." />
+    <meta property="og:image" content="./images/frutos-rojos.jpg" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,600..900,0..100,0..1&family=Nunito:wght@500..900&display=swap" rel="stylesheet" />
+    <link rel="preload" as="image" href="./images/frutos-rojos.webp" />
+  </head>
+  <body>
+    <a class="skip" href="#sabores">Saltar al contenido</a>
+
+    <header class="nav" id="nav">
+      <a class="brand" href="#sabores" aria-label="¡Qué Merengón! inicio"><span class="ex">¡</span>Qué Merengón<span class="ex">!</span></a>
+      <nav aria-label="Principal">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#sabores" data-sec="sabores">Sabores</a></li>
+          <li><a href="#capas" data-sec="capas">Capas</a></li>
+          <li><a href="#carta" data-sec="carta">La Carta</a></li>
+          <li><a href="#combo" data-sec="combo">Arma tu Combo</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="cart-btn" id="cartBtn" aria-haspopup="dialog" aria-controls="drawer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Tu pedido (<b id="cartCount">0</b>)</span></button>
+        <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </header>
+
+    <main>
+      <!-- 1 · HERO CARRUSEL EN ARCO -->
+      <section id="sabores" class="hero" aria-roledescription="carrusel" aria-label="Sabores estrella">
+        <div class="hero-bg" id="heroBg" aria-hidden="true"></div>
+        <div class="hero-ghost" id="heroGhost" aria-hidden="true"></div>
+        <div class="hero-inner">
+          <div class="hero-copy" aria-live="polite">
+            <div class="hero-meta"><span class="eyebrow">Sabor estrella</span><span class="counter"><b id="cNow">01</b> / <span id="cTotal">05</span></span></div>
+            <h1 class="hero-title" id="heroTitle">Frutos Rojos</h1>
+            <p class="hero-desc" id="heroDesc"></p>
+            <ul class="pills" id="heroPills" aria-label="Ingredientes"></ul>
+            <div class="hero-buy">
+              <span class="hero-price" id="heroPrice">$16.000</span>
+              <button class="btn btn-primary" id="heroAdd">Agregar al pedido</button>
+              <a class="btn btn-ghost" href="#capas">Ver por dentro ↓</a>
+            </div>
+          </div>
+          <div class="arc" id="arc" aria-label="Arrastra para cambiar de sabor"><div class="arc-track" id="arcTrack"></div></div>
+        </div>
+        <div class="hero-controls">
+          <div class="hero-hint">
+            <button class="autoplay" id="autoBtn" aria-pressed="true"><span class="ap-icon" aria-hidden="true"></span><span id="autoLabel">Pausar</span></button>
+            <span class="hint-text">Arrastra o usa ← →</span>
+          </div>
+          <div class="hero-nav">
+            <button class="ctrl" id="prevBtn" aria-label="Sabor anterior">←</button>
+            <div class="dots" id="dots" role="tablist" aria-label="Elegir sabor"></div>
+            <button class="ctrl" id="nextBtn" aria-label="Siguiente sabor">→</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2 · CAPAS DE FELICIDAD -->
+      <section id="capas" class="capas" aria-label="Capas de felicidad">
+        <div class="capas-sticky">
+          <div class="capas-head">
+            <div>
+              <span class="eyebrow eyebrow-accent">Por dentro</span>
+              <h2 class="h-display"><span class="ex">¡</span>Capas de felicidad<span class="ex">!</span></h2>
+            </div>
+            <p class="capas-lead">Así se arma un merengón de verdad. Baja despacio… o salta a la capa que quieras.</p>
+          </div>
+          <div class="capas-grid">
+            <div class="stage" id="stage" data-step="0">
+              <div class="stage-disc" id="stageDisc"></div>
+              <div class="stage-deco" id="stageDeco" aria-hidden="true"></div>
+              <img id="capasImg" src="./images/frutos-rojos.webp" alt="Merengón por capas" width="900" height="900" />
+              <div class="stage-tag" id="stageTag"></div>
+            </div>
+            <div class="steps">
+              <ol class="step-nav" id="stepNav"></ol>
+              <div class="step-panels" id="stepPanels"></div>
+              <div class="progress" aria-hidden="true"><i id="capasProgress"></i></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 · LA CARTA -->
+      <section id="carta" class="carta" aria-label="La carta">
+        <div class="sec-head">
+          <span class="eyebrow eyebrow-accent">La carta</span>
+          <h2 class="h-display">Los 5 merengones estrella</h2>
+          <p>Los que más se piden en el local. Pasa el mouse para verlos de cerca y súmalos a tu pedido.</p>
+        </div>
+        <div class="stars" id="stars"></div>
+
+        <div class="menu" id="menu">
+          <div class="menu-head">
+            <h3 class="h-display">Toda la carta</h3>
+            <p>Precios en pesos colombianos (COP).</p>
+          </div>
+          <div class="tabs" id="tabs" role="tablist" aria-label="Categorías de la carta"></div>
+          <div id="panels"></div>
+        </div>
+      </section>
+
+      <!-- 4 · ARMA TU COMBO -->
+      <section id="combo" class="combo" aria-label="Arma tu combo de 3">
+        <div class="combo-glow" id="comboGlow" aria-hidden="true"></div>
+        <div class="combo-inner">
+          <div class="sec-head sec-head-center">
+            <span class="eyebrow eyebrow-soft">Para compartir (o no)</span>
+            <h2 class="h-display">Arma tu combo de 3</h2>
+            <p>Elige tres merengones estrella. Toca una ranura para cambiarla.</p>
+          </div>
+          <div class="slots" id="slots"></div>
+          <div class="picker" id="picker" aria-label="Elige sabores"></div>
+          <div class="combo-bar">
+            <div class="combo-total"><span class="eyebrow eyebrow-soft">Total del combo</span><b id="comboTotal">$0</b><small id="comboStatus">Te faltan 3 merengones</small></div>
+            <div class="combo-actions">
+              <button class="btn btn-light" id="comboClear">Vaciar</button>
+              <button class="btn btn-primary" id="comboAdd" disabled>Agregar combo al pedido</button>
+              <a class="btn btn-wa" id="comboWa" href="#" target="_blank" rel="noopener" aria-disabled="true">Pedir combo por WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div>
+          <p class="footer-brand"><span class="ex">¡</span>Qué Merengón<span class="ex">!</span></p>
+          <p class="footer-tag">La marca más antojable de Manizales · Capas de felicidad</p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="#sabores">Sabores</a></li>
+          <li><a href="#capas">Capas</a></li>
+          <li><a href="#carta">La Carta</a></li>
+          <li><a href="#combo">Arma tu Combo</a></li>
+        </ul>
+      </div>
+      <p class="footer-legal">© 2026 ¡Qué Merengón! · Manizales, Colombia</p>
+    </footer>
+
+    <div class="scrim" id="scrim"></div>
+    <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+      <div class="drawer-head">
+        <h2 id="drawerTitle" class="h-display">Tu pedido</h2>
+        <button class="close" id="drawerClose" aria-label="Cerrar">✕</button>
+      </div>
+      <ul class="cart-list" id="cartList"></ul>
+      <div class="cart-empty" id="cartEmpty">
+        <p class="h-display">Aún no hay antojos aquí</p>
+        <p>Agrega un merengón desde el carrusel, la carta o arma tu combo.</p>
+      </div>
+      <div class="drawer-foot">
+        <div class="cart-total"><span>Total</span><b id="cartTotal">$0</b></div>
+        <p class="cart-note">El domicilio y el pago se confirman por WhatsApp.</p>
+        <a class="btn btn-wa btn-block" id="cartWa" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
+        <button class="link-btn" id="cartClear">Vaciar pedido</button>
+      </div>
+    </aside>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="rain" id="rain" aria-hidden="true"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

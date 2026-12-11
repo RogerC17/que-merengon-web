@@ -1,0 +1,339 @@
+{
+  "$comment": "¡Qué Merengón! · Carta oficial real (dic 2026). Fuente: carta del local. Precios en COP; priceLabel es el texto a mostrar. photo es relativa a web-kit/.",
+  "version": "2.0",
+  "updated": "2026-12-11",
+  "brand": {
+    "name": "¡Qué Merengón!",
+    "city": "Manizales",
+    "region": "Caldas",
+    "country": "CO",
+    "currency": "COP",
+    "taglines": [
+      "La marca más antojable de Manizales",
+      "Capas de felicidad",
+      "Un antojo con mucha alegría",
+      "Un antojo irresistible"
+    ],
+    "whatsapp": null,
+    "whatsappNote": "Número por confirmar con el local. Formato esperado: 57XXXXXXXXXX (sin +, espacios ni guiones).",
+    "address": null,
+    "hours": null
+  },
+  "currency": "COP",
+  "categories": [
+    {
+      "id": "merengones",
+      "side": 1,
+      "name": "Nuestros Merengones Artesanales",
+      "shortName": "Merengones",
+      "accent": "arequipe",
+      "description": "Cada merengón lleva 2 deliciosas capas de suspiro, acompañadas de una suave combinación de crema de leche, crema vegetal, salsas y la fruta de tu elección, ¡una combinación cremosa, dulce y deliciosa en cada cucharada!",
+      "items": [
+        {
+          "id": "una-fruta",
+          "name": "Una Fruta",
+          "description": "Fresa, guanábana o banano",
+          "priceCop": 14000,
+          "priceLabel": "$14.000",
+          "photo": null,
+          "tags": [
+            "clásico"
+          ]
+        },
+        {
+          "id": "dos-frutas",
+          "name": "Dos Frutas",
+          "description": "Fresa, guanábana, banano o mora",
+          "priceCop": 15000,
+          "priceLabel": "$15.000",
+          "photo": null,
+          "tags": [
+            "clásico"
+          ]
+        },
+        {
+          "id": "durazno",
+          "name": "Durazno",
+          "description": "Durazno",
+          "priceCop": 15000,
+          "priceLabel": "$15.000",
+          "photo": null
+        },
+        {
+          "id": "frutos-rojos",
+          "name": "Frutos Rojos",
+          "description": "Fresa, arándanos y cereza",
+          "priceCop": 16000,
+          "priceLabel": "$16.000",
+          "photo": "assets/productos/frutos-rojos.jpg"
+        },
+        {
+          "id": "frutos-amarillos",
+          "name": "Frutos Amarillos",
+          "description": "Maracuyá, durazno y mango",
+          "priceCop": 16000,
+          "priceLabel": "$16.000",
+          "photo": null
+        },
+        {
+          "id": "oreo-tentacion",
+          "name": "Oreo Tentación",
+          "description": "Oreo triturado, banano, arequipe y chips de chocolate blanco",
+          "priceCop": 16000,
+          "priceLabel": "$16.000",
+          "photo": "assets/productos/oreo-tentacion.jpg",
+          "tags": [
+            "chocolate"
+          ]
+        },
+        {
+          "id": "brevas-con-queso",
+          "name": "Brevas con Queso",
+          "description": "Brevas, arequipe y queso",
+          "priceCop": 17000,
+          "priceLabel": "$17.000",
+          "photo": "assets/productos/brevas-queso.jpg",
+          "tags": [
+            "tradicional"
+          ]
+        },
+        {
+          "id": "mixto",
+          "name": "Mixto",
+          "description": "Guanábana, durazno, banano, fresa o mora",
+          "priceCop": 17000,
+          "priceLabel": "$17.000",
+          "photo": "assets/productos/mixto.jpg"
+        },
+        {
+          "id": "brownie-fresa",
+          "name": "Brownie Fresa",
+          "description": "Brownie, barquillo, salsa de chocolate y fresas",
+          "priceCop": 18000,
+          "priceLabel": "$18.000",
+          "photo": "assets/productos/brownie-fresa.jpg",
+          "tags": [
+            "chocolate"
+          ]
+        },
+        {
+          "id": "brownie-mixto",
+          "name": "Brownie Mixto",
+          "description": "Brownie, barquillo, guanábana, mora y banano",
+          "priceCop": 18000,
+          "priceLabel": "$18.000",
+          "photo": null,
+          "tags": [
+            "chocolate"
+          ]
+        },
+        {
+          "id": "especial",
+          "name": "Especial",
+          "description": "Zarzamora, fresa, frambuesa y cereza",
+          "priceCop": 20000,
+          "priceLabel": "$20.000",
+          "photo": null,
+          "tags": [
+            "premium"
+          ]
+        }
+      ],
+      "addOn": {
+        "id": "adiciona-helado",
+        "name": "Adiciona Helado",
+        "description": "¡Haz tu merengón aún más delicioso con una bola de helado!",
+        "priceCop": 4000,
+        "priceLabel": "+$4.000",
+        "flavors": [
+          "Frutos Rojos",
+          "Maracuyá",
+          "Brownie",
+          "Cappuccino"
+        ]
+      },
+      "seals": [
+        "Suspiro Crocante",
+        "Frutas Frescas",
+        "Hecho con Amor"
+      ],
+      "closing": "¡Combina, crea y disfruta tu merengón favorito!"
+    },
+    {
+      "id": "ensaladas-de-frutas",
+      "side": 2,
+      "name": "Ensaladas de Frutas",
+      "accent": "menta",
+      "items": [
+        {
+          "id": "explosion-de-frutas",
+          "name": "Explosión de Frutas",
+          "size": "16 oz",
+          "description": "Papaya, kiwi, banano, durazno, fresa, queso, leche condensada, crema de leche, helado, chantilly y quipitos",
+          "priceCop": 18000,
+          "priceLabel": "$18.000",
+          "photo": null
+        },
+        {
+          "id": "ensalada-tradicional",
+          "name": "Tradicional",
+          "size": "12 oz",
+          "description": "Papaya, banano, uva, mango, durazno, queso, leche condensada, crema de leche y galleta wafer",
+          "priceCop": 14000,
+          "priceLabel": "$14.000",
+          "photo": null
+        }
+      ]
+    },
+    {
+      "id": "obleas",
+      "side": 2,
+      "name": "Obleas",
+      "accent": "suspiro",
+      "items": [
+        {
+          "id": "oblea-especial",
+          "name": "Oblea Especial",
+          "description": "2 tapas de oblea, coco, arequipe, queso costeño, crema chantilly y mermelada",
+          "priceCop": 7000,
+          "priceLabel": "$7.000",
+          "photo": null
+        },
+        {
+          "id": "oblea-extrema",
+          "name": "Oblea Extrema",
+          "description": "2 tapas de oblea, arequipe, queso costeño, crema chantilly, fruta fresca (fresas o duraznos), chips de chocolate, mora o milo",
+          "priceCop": 10000,
+          "priceLabel": "$10.000",
+          "photo": null
+        }
+      ]
+    },
+    {
+      "id": "fresas-con-crema",
+      "side": 2,
+      "name": "Fresas con Crema",
+      "accent": "rubor",
+      "items": [
+        {
+          "id": "fresas-clasica",
+          "name": "Clásica",
+          "size": "12 oz",
+          "description": "Fresas frescas, crema de leche y 1 topping a elección",
+          "priceCop": 14000,
+          "priceLabel": "$14.000",
+          "photo": null
+        },
+        {
+          "id": "fresas-especial",
+          "name": "Especial",
+          "size": "16 oz",
+          "description": "Fresas frescas, crema de leche y 2 toppings a elección",
+          "priceCop": 17000,
+          "priceLabel": "$17.000",
+          "photo": null
+        }
+      ]
+    },
+    {
+      "id": "malteadas",
+      "side": 2,
+      "name": "Malteadas",
+      "accent": "arequipe",
+      "description": "¡Cremosas, refrescantes y llenas de sabor!",
+      "flavors": [
+        "Cappuccino",
+        "Maracuyá",
+        "Frutos Rojos",
+        "Brownie"
+      ],
+      "items": [
+        {
+          "id": "malteada-12",
+          "name": "Malteada 12 oz",
+          "size": "12 oz",
+          "description": null,
+          "priceCop": 12000,
+          "priceLabel": "$12.000",
+          "photo": null
+        },
+        {
+          "id": "malteada-16",
+          "name": "Malteada 16 oz",
+          "size": "16 oz",
+          "description": null,
+          "priceCop": 16000,
+          "priceLabel": "$16.000",
+          "photo": null
+        }
+      ]
+    },
+    {
+      "id": "toppings",
+      "side": 2,
+      "name": "Toppings / Adiciones",
+      "accent": "suspiro",
+      "items": [
+        {
+          "id": "topping-fresa-banano",
+          "name": "Fresa o Banano",
+          "description": null,
+          "priceCop": 1000,
+          "priceLabel": "$1.000",
+          "photo": null
+        },
+        {
+          "id": "topping-barquillo-quipitos",
+          "name": "Barquillo o Quipitos",
+          "description": null,
+          "priceCop": 1000,
+          "priceLabel": "$1.000",
+          "photo": null
+        },
+        {
+          "id": "topping-brownie-chips-suspiro-mm",
+          "name": "Brownie, Chips de chocolate, Capa de Suspiro o M&M",
+          "description": null,
+          "priceCop": 2000,
+          "priceLabel": "$2.000",
+          "photo": null
+        },
+        {
+          "id": "topping-queso",
+          "name": "Queso",
+          "description": null,
+          "priceCop": 3000,
+          "priceLabel": "$3.000",
+          "photo": null
+        },
+        {
+          "id": "topping-frutas",
+          "name": "Cereza, Durazno, Mango, Mora o Guanábana",
+          "description": null,
+          "priceCop": 3000,
+          "priceLabel": "$3.000",
+          "photo": null
+        },
+        {
+          "id": "topping-helado",
+          "name": "Helado (Bola)",
+          "description": null,
+          "priceCop": 4000,
+          "priceLabel": "$4.000",
+          "photo": null
+        }
+      ]
+    }
+  ],
+  "closing": [
+    "¡Arma tu combinación favorita y endulza tu día!",
+    "¡Qué Merengón! · Manizales"
+  ],
+  "photos": {
+    "frutos-rojos": "assets/productos/frutos-rojos.jpg",
+    "oreo-tentacion": "assets/productos/oreo-tentacion.jpg",
+    "brownie-fresa": "assets/productos/brownie-fresa.jpg",
+    "brevas-con-queso": "assets/productos/brevas-queso.jpg",
+    "mixto": "assets/productos/mixto.jpg"
+  }
+}

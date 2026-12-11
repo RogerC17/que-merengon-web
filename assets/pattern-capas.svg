@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="80" viewBox="0 0 160 80" role="img" aria-label="Patrón sutil de ondas de suspiro">
+  <title>¡Qué Merengón! · Patrón de capas (repetible)</title>
+  <!-- Tile seamless 160×80. Usar como background-image con background-size: 160px 80px sobre Vainilla. -->
+  <rect width="160" height="80" fill="#F9F2E2"/>
+  <g fill="none" stroke-linecap="round" stroke-width="5">
+    <path stroke="#FCDDA6" d="M0 20 C20 8 60 8 80 20 S140 32 160 20"/>
+    <path stroke="#EFA9B8" stroke-opacity=".45" d="M-80 60 C-60 48 -20 48 0 60 S60 72 80 60 S140 48 160 60 S220 72 240 60"/>
+  </g>
+</svg>

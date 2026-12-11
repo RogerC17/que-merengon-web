@@ -1,0 +1,15 @@
+{
+  "name": "que-merengon-web",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Sitio web interactivo de ¡Qué Merengón! (Manizales, Colombia)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^8.4.2"
+  }
+}
