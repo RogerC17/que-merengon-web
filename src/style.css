@@ -404,6 +404,98 @@ a{color:inherit}
   .combo-actions .btn{width:100%}
   .item{gap:10px}
 }
+
+/* ======================================================================
+   v1.1 · Ajustes responsive (móvil compacto → tablet → laptop baja)
+   ====================================================================== */
+html{scroll-padding-top:0}
+#carta,#combo{scroll-margin-top:0}
+.carta{padding-top:136px}
+.combo-inner{padding-top:136px}
+.nav{flex-wrap:nowrap}
+.brand{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.nav-actions{flex:none}
+
+/* La píldora de la capa duplicaba el botón y el título del paso: se oculta en todos los tamaños */
+.stage-tag{display:none!important}
+
+/* Laptop con poca altura: el hero crece en vez de recortar */
+@media (min-width:961px) and (max-height:820px){
+  .hero{height:auto;min-height:max(100svh,640px)}
+  .hero-inner{height:auto;min-height:max(100svh,640px);padding-top:100px;padding-bottom:96px}
+  .arc{min-height:min(520px,calc(100svh - 196px))}
+  .hero-title{font-size:clamp(2.8rem,1rem + 4.6vw,5.2rem);margin-bottom:12px}
+  .hero-desc{font-size:1.1rem;margin-bottom:14px}
+  .pills{margin-bottom:18px}
+  .arc-item{width:clamp(240px,min(31vw,58svh),480px)}
+  .step-nav{margin-bottom:14px}
+  .step[data-step="3"] p{display:none}
+  .step h3{margin:6px 0 8px}
+}
+
+@media (max-width:960px){
+  /* Nav: botones contenidos dentro de la píldora */
+  .nav{padding:6px;padding-left:16px;gap:10px}
+  .menu-btn{width:44px;height:44px;flex:none}
+  .cart-btn{flex:none}
+
+  /* HERO en flujo real: texto/CTA → carrusel → controles. Nada absoluto entre ellos */
+  .hero{height:auto;min-height:100svh;display:flex;flex-direction:column}
+  .hero-inner{flex:1 0 auto;height:auto;width:100%;display:flex;flex-direction:column;justify-content:flex-start;gap:0;padding:96px 20px 0}
+  .hero-copy{flex:none}
+  .arc{--item:min(68vw,400px,44svh);flex:none;width:100%;height:calc(var(--item) * 1.2);min-height:0;margin:28px 0 8px}
+  .arc-item{width:var(--item);top:47%}
+  .hero-controls{position:relative;bottom:auto;left:auto;right:auto;width:100%;margin:auto 0 0;padding:10px 20px 22px}
+
+  /* CAPAS en móvil/tablet: escenario fijo arriba + pasos en flujo debajo */
+  .capas{height:auto;overflow-x:clip}
+  .capas-sticky{position:static;height:auto;overflow:visible;display:block;padding:104px 20px 56px}
+  .capas-head{margin-bottom:6px}
+  .capas-grid{display:block}
+  .stage{--stageH:clamp(230px,36svh,360px);position:sticky;top:78px;z-index:6;height:var(--stageH);background:var(--qm-vainilla);box-shadow:0 18px 18px -14px var(--qm-vainilla)}
+  .stage-disc{height:84%}
+  .stage img{height:94%}
+  .stage[data-step="0"] img{transform:scale(.9) rotate(-8deg)}
+  .stage[data-step="1"] img{transform:scale(.95) rotate(5deg)}
+  .stage[data-step="2"] img{transform:scale(1) rotate(-3deg)}
+  .stage[data-step="3"] img{transform:scale(1.02)}
+  .stage-tag{display:none}
+  .deco{width:13%!important}
+  .steps{display:block;height:auto;max-height:none}
+  .step-nav{position:sticky;top:calc(78px + var(--stageH, clamp(230px,36svh,360px)));z-index:6;margin:0;padding:10px 0 12px;background:var(--qm-vainilla);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .step-nav::-webkit-scrollbar{display:none}
+  .step-panels{min-height:0;flex:none}
+  .step{position:relative;inset:auto;visibility:visible;pointer-events:auto;transform:none;opacity:.38;min-height:44svh;padding:22px 0 30px;transition:opacity .4s}
+  .step.on{opacity:1}
+  .step:last-child{min-height:0;padding-bottom:8px}
+  .step[data-step="3"] p{display:block}
+  .step .big{font-size:3rem}
+  .progress{display:none}
+}
+/* La variable del escenario también la necesita la nav de pasos */
+@media (max-width:960px){ .capas-grid{--stageH:clamp(230px,36svh,360px)} }
+
+@media (max-width:600px){
+  .hero-inner{padding-top:90px}
+  .capas-sticky{padding-top:96px}
+  .carta{padding-top:112px}
+  .combo-inner{padding-top:112px}
+}
+@media (max-width:600px) and (max-height:700px){
+  .hero-desc{display:none}
+  .hero-title{font-size:clamp(2.4rem,10.5vw,3rem)}
+}
+@media (max-width:400px){
+  .cart-btn .lbl{display:none}
+  .cart-btn{padding:0 14px}
+  .brand{font-size:1.12rem}
+  .slot .label{font-size:.66rem;padding:3px 7px}
+}
+/* v1.1b · nav más opaca para que nada se lea a través de ella; tarjetas estrella en tablet */
+.nav{background:rgba(249,242,226,.96)}
+.star-top img{width:min(98%,270px)}
+@media (min-width:601px) and (max-width:960px){ .star{flex:0 0 42%} }
+@media (max-width:400px){ .step-nav button .t{display:none!important} .step-nav{justify-content:space-between} }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }

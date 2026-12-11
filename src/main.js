@@ -305,8 +305,15 @@ $("#stepPanels").addEventListener("change", (e) => { if (e.target.id === "helado
 function capasMetrics() { const top = capas.offsetTop; const total = capas.offsetHeight - innerHeight; return { top, total }; }
 $("#stepNav").addEventListener("click", (e) => {
   const b = e.target.closest("button[data-step]"); if (!b) return;
+  const i = +b.dataset.step;
+  if (flowMQ.matches) {
+    const panel = $$(".step")[i];
+    const offset = $("#stage").getBoundingClientRect().height + $("#stepNav").offsetHeight + 80 + 12;
+    scrollTo({ top: panel.getBoundingClientRect().top + scrollY - offset, behavior: reduceMotion ? "auto" : "smooth" });
+    return;
+  }
   const { top, total } = capasMetrics();
-  scrollTo({ top: top + total * ((+b.dataset.step + 0.5) / 4.2), behavior: reduceMotion ? "auto" : "smooth" });
+  scrollTo({ top: top + total * ((i + 0.5) / 4.2), behavior: reduceMotion ? "auto" : "smooth" });
 });
 
 function rain() {
@@ -326,12 +333,18 @@ function rain() {
   }
 }
 
+const flowMQ = matchMedia("(max-width: 960px)");
+function flowThreshold() { return $("#stage").getBoundingClientRect().bottom + $("#stepNav").offsetHeight + 40; }
 function onScroll() {
   const { top, total } = capasMetrics();
   const p = Math.min(1, Math.max(0, (scrollY - top) / total));
-  const s = Math.min(3, Math.floor(p * 4.2));
+  let s;
+  if (flowMQ.matches) {
+    const th = flowThreshold(); s = 0;
+    $$(".step").forEach((el, i) => { if (el.getBoundingClientRect().top < th) s = i; });
+  } else s = Math.min(3, Math.floor(p * 4.2));
   setStep(s);
-  $("#capasProgress").style.transform = `scaleX(${p})`;
+  $("#capasProgress").style.transform = "scaleX(" + p + ")";
   if (p >= 0.985 && !rained) { rained = true; rain(); }
   if (p < 0.8) rained = false;
 }
