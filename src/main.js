@@ -121,7 +121,7 @@ FLAVORS.forEach((f, i) => {
   b.className = "arc-item"; b.dataset.i = i;
   b.setAttribute("aria-label", "Ver sabor " + f.name);
   b.innerHTML = `<span class="arc-float"><img src="${imgSrc(f.id)}" alt="Merengón ${f.name}" width="900" height="900" draggable="false" /></span><span class="arc-shadow"></span>`;
-  b.addEventListener("click", () => { if (dragMoved) return; if (i !== active) { go(i); restartAuto(); } else { addToCart(heroItem(), b.querySelector("img"), imgSrc(f.id)); } });
+  b.addEventListener("click", (e) => { if (e.detail === 0) activateItem(i); });
   track.appendChild(b);
   const d = document.createElement("button");
   d.className = "dot"; d.setAttribute("role", "tab"); d.setAttribute("aria-label", f.name);
@@ -129,26 +129,75 @@ FLAVORS.forEach((f, i) => {
   $("#dots").appendChild(d);
 });
 
-function layoutArc() {
-  const w = arc.clientWidth;
-  const k = Math.min(1.2, w / 760);
+/* ---------- Arco: posición continua (pos) renderizada solo con transform + opacity ---------- */
+const mod = (n) => ((n % N) + N) % N;
+const KEY_A = [0, 1, 2, N / 2];
+const items = $$(".arc-item", track);
+let geo = null, pos = 0, vel = 0, target = 0, dragLocked = false;
+function measureArc() {
   const mobile = innerWidth < 960;
-  const X = mobile ? [0, 300, 480] : [0, 250, 385];
-  const Y = mobile ? [0, 70, 175] : [0, 78, 210];
-  const S = mobile ? [1, 0.5, 0.34] : [1, 0.46, 0.3];
-  const R = [0, 14, 26];
-  $$(".arc-item", track).forEach((el, i) => {
-    let o = ((i - active) % N + N) % N; if (o > N / 2) o -= N;
+  geo = {
+    k: Math.min(1.2, arc.clientWidth / 760),
+    X: mobile ? [0, 300, 480, 560] : [0, 250, 385, 450],
+    Y: mobile ? [0, 70, 175, 230] : [0, 78, 210, 270],
+    S: mobile ? [1, 0.5, 0.34, 0.24] : [1, 0.46, 0.3, 0.22],
+    R: [0, 14, 26, 34],
+    O: [1, 1, 0.55, 0],
+  };
+}
+function lerpKey(arr, a) {
+  for (let i = 0; i < 3; i++) if (a <= KEY_A[i + 1]) return arr[i] + ((arr[i + 1] - arr[i]) * (a - KEY_A[i])) / (KEY_A[i + 1] - KEY_A[i]);
+  return arr[3];
+}
+function renderArc(p) {
+  items.forEach((el, i) => {
+    let o = i - p; o -= N * Math.round(o / N);          // distancia circular con signo
     const a = Math.abs(o), s = Math.sign(o);
-    el.style.transform = `translate(-50%,-50%) translate(${X[a] * k * s}px,${Y[a] * k}px) rotate(${R[a] * s}deg) scale(${S[a]})`;
-    el.style.zIndex = 10 - a;
-    el.style.opacity = a === 2 ? 0.55 : 1;
-    el.classList.toggle("is-active", a === 0);
-    el.setAttribute("aria-current", a === 0 ? "true" : "false");
+    const op = lerpKey(geo.O, a);                         // 0 en el borde exterior: el wrap 0↔4 nunca cruza la pantalla
+    el.style.transform = "translate(-50%,-50%) translate3d(" + lerpKey(geo.X, a) * geo.k * s + "px," + lerpKey(geo.Y, a) * geo.k + "px,0) rotate(" + lerpKey(geo.R, a) * s + "deg) scale(" + lerpKey(geo.S, a) + ")";
+    el.style.opacity = op;
+    el.style.zIndex = Math.round(100 - a * 10);
+    el.style.pointerEvents = op < 0.2 ? "none" : "";
   });
+}
+function markActive() {
+  items.forEach((el, i) => { el.classList.toggle("is-active", i === active); el.setAttribute("aria-current", i === active ? "true" : "false"); });
   $$(".dot").forEach((d, i) => d.setAttribute("aria-selected", i === active ? "true" : "false"));
 }
+function layoutArc() { measureArc(); renderArc(pos); markActive(); }
 
+/* Resorte críticamente amortiguado (~420 ms) que parte de la posición Y la velocidad actuales → interrumpible */
+const OMEGA = 15;
+let raf = 0, lastT = 0;
+function springStep(t) {
+  const dt = Math.min(0.032, Math.max(0.001, (t - lastT) / 1000)); lastT = t;
+  const n = Math.max(1, Math.ceil(dt * 240)), h = dt / n;
+  for (let k = 0; k < n; k++) { vel += (-OMEGA * OMEGA * (pos - target) - 2 * OMEGA * vel) * h; pos += vel * h; }
+  if (Math.abs(pos - target) < 0.0008 && Math.abs(vel) < 0.01) {
+    const shift = N * Math.floor(target / N); target -= shift; pos = target; vel = 0; raf = 0; renderArc(pos); return;
+  }
+  renderArc(pos); raf = requestAnimationFrame(springStep);
+}
+function animateArc() {
+  if (raf || dragLocked) return;
+  if (reduceMotion) { pos = target; vel = 0; renderArc(pos); return; }
+  lastT = performance.now(); raf = requestAnimationFrame(springStep);
+}
+function activateItem(i) {
+  if (i !== active) { go(i); restartAuto(); }
+  else addToCart(heroItem(), $(".arc-item.is-active img"), imgSrc(FLAVORS[i].id));
+}
+
+/* Reserva la altura del bloque de texto más alto → el carrusel no se mueve al cambiar de sabor (móvil/tablet, flujo vertical) */
+const heroCopy = $(".hero-copy");
+function reserveCopyHeight() {
+  heroCopy.style.minHeight = "";
+  if (innerWidth >= 960) return;
+  const keep = active; let max = 0;
+  FLAVORS.forEach((_, i) => { active = i; renderCopy(); max = Math.max(max, heroCopy.offsetHeight); });
+  active = keep; renderCopy();
+  heroCopy.style.minHeight = max + "px";
+}
 function heroItem() { const f = FLAVORS[active]; return { name: "Merengón " + f.name, price: f.price, img: imgSrc(f.id), color: f.bg }; }
 
 function splitTitle(t) {
@@ -184,34 +233,75 @@ function reveal(color) {
     .finished.then(() => { heroBg.style.backgroundColor = color; c.remove(); });
 }
 
-function go(i) {
-  i = ((i % N) + N) % N;
-  if (i === active) return;
-  active = i;
-  reveal(FLAVORS[i].bg);
-  renderCopy(); layoutArc(); syncCapas(); syncFicha();
+function setTarget(t, immediate) {
+  if (t === target && !immediate) return;
+  const prev = active;
+  target = t; active = mod(t);
+  if (active !== prev) {
+    if (immediate) heroBg.style.backgroundColor = FLAVORS[active].bg; else reveal(FLAVORS[active].bg);
+    renderCopy(); markActive(); syncCapas(); syncFicha();
+  }
+  if (immediate) { pos = target; vel = 0; renderArc(pos); } else animateArc();
+}
+function go(i, immediate) {
+  if (dragLocked) return;
+  let d = mod(i - active); if (d > N / 2) d -= N;
+  setTarget(target + d, immediate);
 }
 $("#prevBtn").addEventListener("click", () => { go(active - 1); restartAuto(); });
 $("#nextBtn").addEventListener("click", () => { go(active + 1); restartAuto(); });
 $("#heroAdd").addEventListener("click", (e) => { const img = $(".arc-item.is-active img"); addToCart(heroItem(), img || e.currentTarget, imgSrc(FLAVORS[active].id)); });
 
-/* Arrastre (mouse/touch) */
-let dragX = null, dragDX = 0, dragMoved = false;
-arc.addEventListener("pointerdown", (e) => { if (e.button !== 0) return; dragX = e.clientX; dragDX = 0; dragMoved = false; arc.classList.add("dragging"); });
-window.addEventListener("pointermove", (e) => {
-  if (dragX === null) return;
-  dragDX = e.clientX - dragX;
-  if (Math.abs(dragDX) > 8) dragMoved = true;
-  track.style.transform = `translateX(${dragDX * 0.35}px)`;
+/* Arrastre 1:1 (mouse/touch) con bloqueo de eje, velocidad y resorte */
+let down = null, samples = [], dragX = 0, dragRaf = 0;
+const spanPx = () => geo.X[1] * geo.k;                 // distancia entre el centro y el vecino = 1 sabor
+arc.addEventListener("pointerdown", (e) => {
+  if (e.pointerType === "mouse" && e.button !== 0) return;
+  down = { id: e.pointerId, x: e.clientX, y: e.clientY, el: e.target, state: "pending", lockX: 0, pos0: 0 };
+  samples = [{ t: e.timeStamp, x: e.clientX }];
 });
-function endDrag() {
-  if (dragX === null) return;
-  arc.classList.remove("dragging"); track.style.transform = "";
-  if (dragDX < -50) { go(active + 1); restartAuto(); } else if (dragDX > 50) { go(active - 1); restartAuto(); }
-  dragX = null; setTimeout(() => (dragMoved = false), 0);
+window.addEventListener("pointermove", (e) => {
+  if (!down || e.pointerId !== down.id) return;
+  const dx = e.clientX - down.x, dy = e.clientY - down.y;
+  if (down.state === "pending") {
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 8) return;
+    if (Math.abs(dy) > Math.abs(dx)) { down.state = "scroll"; return; }   // intención vertical: se cede al scroll
+    down.state = "drag"; dragLocked = true;
+    cancelAnimationFrame(raf); raf = 0; vel = 0;                           // "agarra" el arco aunque esté en vuelo
+    down.pos0 = pos; down.lockX = e.clientX; dragX = e.clientX;
+    try { arc.setPointerCapture(e.pointerId); } catch {}
+    arc.classList.add("dragging"); tickAuto();                             // pausa el autoplay mientras se arrastra
+  }
+  if (down.state !== "drag") return;
+  dragX = e.clientX;
+  samples.push({ t: e.timeStamp, x: e.clientX });
+  while (samples.length > 2 && e.timeStamp - samples[0].t > 100) samples.shift();
+  if (!dragRaf) dragRaf = requestAnimationFrame(() => { dragRaf = 0; if (!down) return; pos = down.pos0 - (dragX - down.lockX) / spanPx(); renderArc(pos); });
+});
+function endPointer(e) {
+  if (!down || e.pointerId !== down.id) return;
+  const d = down; down = null;
+  if (d.state === "drag") {
+    cancelAnimationFrame(dragRaf); dragRaf = 0;
+    const x = e.type === "pointerup" ? e.clientX : dragX;
+    pos = d.pos0 - (x - d.lockX) / spanPx(); renderArc(pos);
+    const a = samples[0], b = samples[samples.length - 1];
+    const vx = b.t > a.t ? (b.x - a.x) / (b.t - a.t) : 0;                   // px/ms
+    const dx = x - d.x;
+    let dir = 0;
+    if (Math.abs(vx) > 0.35) dir = -Math.sign(vx);
+    else if (Math.abs(dx) > arc.clientWidth * 0.18) dir = -Math.sign(dx);
+    dragLocked = false; arc.classList.remove("dragging");
+    vel = dir ? Math.max(-9, Math.min(9, (-vx / spanPx()) * 1000)) : 0;      // el resorte hereda la velocidad del dedo
+    setTarget(target + dir); animateArc();
+    restartAuto();
+  } else if (d.state === "pending" && e.type === "pointerup") {
+    const it = d.el.closest && d.el.closest(".arc-item");
+    if (it) activateItem(+it.dataset.i);
+  }
 }
-window.addEventListener("pointerup", endDrag);
-window.addEventListener("pointercancel", endDrag);
+window.addEventListener("pointerup", endPointer);
+window.addEventListener("pointercancel", endPointer);
 
 /* Teclado ← → */
 let heroVisible = true;
@@ -228,7 +318,7 @@ let autoOn = !reduceMotion, autoT = null, hoverPause = false;
 const autoBtn = $("#autoBtn");
 function tickAuto() {
   clearInterval(autoT);
-  if (autoOn && heroVisible && !hoverPause && !document.hidden) autoT = setInterval(() => go(active + 1), 5200);
+  if (autoOn && heroVisible && !hoverPause && !dragLocked && !document.hidden) autoT = setInterval(() => go(active + 1), 5200);
 }
 function restartAuto() { tickAuto(); }
 function setAuto(on) { autoOn = on; autoBtn.setAttribute("aria-pressed", on); $("#autoLabel").textContent = on ? "Pausar" : "Reproducir"; tickAuto(); }
@@ -471,10 +561,11 @@ $("#comboAdd").addEventListener("click", (e) => {
 
 /* ---------- Init ---------- */
 renderCopy(); layoutArc(); renderCart(); syncCapas(); syncFicha(); renderCombo(); onScroll();
-addEventListener("resize", () => { layoutArc(); onScroll(); });
+addEventListener("resize", () => { reserveCopyHeight(); layoutArc(); onScroll(); });
+reserveCopyHeight(); document.fonts.ready.then(reserveCopyHeight);
 
 // Atajos para QA (?flavor=2&combo=0,1)
 const qs = new URLSearchParams(location.search);
-if (qs.has("flavor")) go(+qs.get("flavor"));
+if (qs.has("flavor")) go(+qs.get("flavor"), true);
 if (qs.has("combo")) { qs.get("combo").split(",").slice(0, 3).forEach((v, i) => (slots[i] = +v)); lastAdded = slots.filter((s) => s !== null).at(-1) ?? null; if (lastAdded !== null) glow(FLAVORS[lastAdded].bg); renderCombo(); }
 if (qs.get("autoplay") === "0") setAuto(false);

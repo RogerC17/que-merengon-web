@@ -78,10 +78,10 @@ a{color:inherit}
 
 .arc{position:relative;height:100%;min-height:420px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
 .arc.dragging{cursor:grabbing}
-.arc-track{position:absolute;inset:0;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.arc.dragging .arc-track{transition:none}
-.arc-item{position:absolute;left:50%;top:44%;width:clamp(240px,33vw,500px);aspect-ratio:1;transition:transform 1s cubic-bezier(.65,0,.25,1),opacity .7s ease,filter .7s;will-change:transform;-webkit-tap-highlight-color:transparent}
-.arc-item:not(.is-active):hover{filter:brightness(1.06)}
+.arc-track{position:absolute;inset:0}
+.arc.dragging .arc-item{pointer-events:none}
+.arc-item{position:absolute;left:50%;top:44%;width:clamp(240px,33vw,500px);aspect-ratio:1;touch-action:pan-y;will-change:transform,opacity;backface-visibility:hidden;-webkit-tap-highlight-color:transparent}
+@media (hover:hover) and (pointer:fine){.arc-item:not(.is-active):hover .arc-float img{filter:brightness(1.06) drop-shadow(0 34px 28px rgba(43,18,30,.32))}}
 .arc-float{display:block;width:100%;height:100%}
 .arc-item.is-active .arc-float{animation:float 5.5s ease-in-out infinite}
 .arc-float img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 34px 28px rgba(43,18,30,.32)) drop-shadow(0 8px 10px rgba(43,18,30,.18));pointer-events:none}
