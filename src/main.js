@@ -1,5 +1,6 @@
 import "./tokens.css";
 import "./style.css";
+import { runPreloader } from "./preloader.js";
 import { FLAVORS, MENU, HELADOS, HELADO_PRICE, CAPAS, WHATSAPP_NUMBER } from "./data.js";
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -318,7 +319,7 @@ let autoOn = !reduceMotion, autoT = null, hoverPause = false;
 const autoBtn = $("#autoBtn");
 function tickAuto() {
   clearInterval(autoT);
-  if (autoOn && heroVisible && !hoverPause && !dragLocked && !document.hidden) autoT = setInterval(() => go(active + 1), 5200);
+  if (autoOn && heroVisible && !hoverPause && !dragLocked && !document.hidden && !document.documentElement.classList.contains("is-loading")) autoT = setInterval(() => go(active + 1), 5200);
 }
 function restartAuto() { tickAuto(); }
 function setAuto(on) { autoOn = on; autoBtn.setAttribute("aria-pressed", on); $("#autoLabel").textContent = on ? "Pausar" : "Reproducir"; tickAuto(); }
@@ -569,3 +570,6 @@ const qs = new URLSearchParams(location.search);
 if (qs.has("flavor")) go(+qs.get("flavor"), true);
 if (qs.has("combo")) { qs.get("combo").split(",").slice(0, 3).forEach((v, i) => (slots[i] = +v)); lastAdded = slots.filter((s) => s !== null).at(-1) ?? null; if (lastAdded !== null) glow(FLAVORS[lastAdded].bg); renderCombo(); }
 if (qs.get("autoplay") === "0") setAuto(false);
+
+/* Preloader: al terminar se libera el scroll y arranca el autoplay */
+runPreloader(imgSrc(FLAVORS[active].id)).then(tickAuto);

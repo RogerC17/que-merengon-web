@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" class="is-loading">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -9,17 +9,32 @@
     <meta property="og:title" content="¡Qué Merengón! · La marca más antojable de Manizales" />
     <meta property="og:description" content="Capas de felicidad: merengones, ensaladas de frutas, obleas, fresas con crema y malteadas." />
     <meta property="og:image" content="./images/frutos-rojos.jpg" />
-    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,600..900,0..100,0..1&family=Nunito:wght@500..900&display=swap" rel="stylesheet" />
+    <link rel="preload" as="image" href="./images/logo-sello.webp" />
     <link rel="preload" as="image" href="./images/frutos-rojos.webp" />
   </head>
   <body>
+    <div class="preloader" id="preloader" role="status" aria-live="polite" aria-label="Cargando ¡Qué Merengón!">
+      <div class="pl-waves" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="pl-glow" aria-hidden="true"></div>
+      <div class="pl-center">
+        <div class="pl-stage">
+          <svg class="pl-ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="pl-track" cx="50" cy="50" r="48" pathLength="100"/><circle class="pl-arc" id="plArc" cx="50" cy="50" r="48" pathLength="100"/></svg>
+          <img class="pl-seal" src="./images/logo-sello.webp" alt="" width="226" height="226" />
+        </div>
+        <p class="pl-name"><span class="ex">¡</span>Qué Merengón<span class="ex">!</span></p>
+        <p class="pl-tag">Capas de felicidad</p>
+      </div>
+    </div>
     <a class="skip" href="#sabores">Saltar al contenido</a>
 
     <header class="nav" id="nav">
-      <a class="brand" href="#sabores" aria-label="¡Qué Merengón! inicio"><span class="ex">¡</span>Qué Merengón<span class="ex">!</span></a>
+      <a class="brand" href="#sabores" aria-label="¡Qué Merengón! inicio"><img class="brand-seal" src="./images/logo-sello.webp" alt="" width="40" height="40" /><span class="brand-text"><span class="ex">¡</span>Qué Merengón<span class="ex">!</span></span></a>
       <nav aria-label="Principal">
         <ul class="nav-links" id="navLinks">
           <li><a href="#sabores" data-sec="sabores">Sabores</a></li>
@@ -136,9 +151,12 @@
 
     <footer class="footer">
       <div class="footer-inner">
-        <div>
-          <p class="footer-brand"><span class="ex">¡</span>Qué Merengón<span class="ex">!</span></p>
-          <p class="footer-tag">La marca más antojable de Manizales · Capas de felicidad</p>
+        <div class="footer-id">
+          <img class="footer-seal" src="./images/logo-sello.webp" alt="Sello ¡Qué Merengón! · Capas de felicidad · Manizales" width="88" height="88" loading="lazy" />
+          <div>
+            <p class="footer-brand"><span class="ex">¡</span>Qué Merengón<span class="ex">!</span></p>
+            <p class="footer-tag">La marca más antojable de Manizales · Capas de felicidad</p>
+          </div>
         </div>
         <ul class="footer-links">
           <li><a href="#sabores">Sabores</a></li>
@@ -153,7 +171,7 @@
     <div class="scrim" id="scrim"></div>
     <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
       <div class="drawer-head">
-        <h2 id="drawerTitle" class="h-display">Tu pedido</h2>
+        <div class="drawer-id"><img class="drawer-seal" src="./images/logo-sello.webp" alt="" width="44" height="44" /><h2 id="drawerTitle" class="h-display">Tu pedido</h2></div>
         <button class="close" id="drawerClose" aria-label="Cerrar">✕</button>
       </div>
       <ul class="cart-list" id="cartList"></ul>
@@ -172,5 +190,6 @@
     <div class="rain" id="rain" aria-hidden="true"></div>
 
     <script type="module" src="/src/main.js"></script>
+    <script>setTimeout(function(){var p=document.getElementById("preloader");if(p){p.remove()}document.documentElement.classList.remove("is-loading")},4500)</script>
   </body>
 </html>
