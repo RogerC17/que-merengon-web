@@ -333,7 +333,12 @@ setAuto(autoOn);
    2 · CAPAS DE FELICIDAD (sticky + scroll)
    ========================================================= */
 const capas = $("#capas"), stage = $("#stage");
+const flowMQ = matchMedia("(max-width: 960px)");
+const stepNav = $("#stepNav");
+const capasProgress = $("#capasProgress");
 let step = -1, rained = false, heladoOn = false, heladoFlavor = HELADOS[0];
+let scrollRaf = 0;
+let cachedStepEls = [];
 const DECO = [
   [["suspiro", 6, 14, 22, 1], ["suspiro", 74, 10, 16, 0], ["suspiro", 80, 64, 13, 1], ["suspiro", 8, 70, 12, 0]],
   [["crema", 4, 16, 22, 1], ["arequipe", 76, 8, 16, 0], ["crema", 78, 66, 18, 1], ["arequipe", 10, 72, 12, 0]],
@@ -341,9 +346,9 @@ const DECO = [
   [["fresa", 8, 16, 13, 1], ["chip", 80, 12, 10, 0], ["arandano", 84, 68, 10, 1], ["crema", 4, 70, 16, 0]],
 ];
 $("#stageDeco").innerHTML = DECO.map((set, s) => set.map(([k, x, y, w, bob], j) =>
-  `<span class="deco${bob ? " bob" : ""}" data-s="${s}" style="left:${x}%;top:${y}%;width:${w}%;aspect-ratio:1;transition-delay:${j * 70}ms">${SVG[k]}</span>`).join("")).join("");
+  `<span class="deco${bob ? " bob" : ""}" data-s="${s}" style="left:${x}%;top:${y}%;width:${w}%;aspect-ratio:1;transition-delay:${j * 70}ms">${bob ? `<span class="bob-inner">${SVG[k]}</span>` : SVG[k]}</span>`).join("")).join("");
 
-$("#stepNav").innerHTML = CAPAS.map((c, i) => `<li><button data-step="${i}"><span class="n">${c.n}</span><span class="t">${c.title}</span></button></li>`).join("");
+stepNav.innerHTML = CAPAS.map((c, i) => `<li><button data-step="${i}"><span class="n">${c.n}</span><span class="t">${c.title}</span></button></li>`).join("");
 $("#stepPanels").innerHTML = CAPAS.map((c, i) => `
   <article class="step" data-step="${i}" aria-hidden="true">
     <span class="big">${c.n}</span>
@@ -351,13 +356,14 @@ $("#stepPanels").innerHTML = CAPAS.map((c, i) => `
     <p>${c.text}</p>
     ${i < 3 ? `<ul class="facts">${c.facts.map((x) => `<li>${x}</li>`).join("")}</ul>` : '<div class="ficha" id="ficha"></div>'}
   </article>`).join("");
+cachedStepEls = $$(".step", $("#stepPanels"));
 
 function setStep(s) {
   if (s === step) return;
   step = s;
   stage.dataset.step = s;
-  $$(".step").forEach((el, i) => { el.classList.toggle("on", i === s); el.setAttribute("aria-hidden", i !== s); });
-  $$("#stepNav button").forEach((b, i) => b.setAttribute("aria-current", i === s ? "step" : "false"));
+  cachedStepEls.forEach((el, i) => { el.classList.toggle("on", i === s); el.setAttribute("aria-hidden", i !== s); });
+  $$("button", stepNav).forEach((b, i) => b.setAttribute("aria-current", i === s ? "step" : "false"));
   const c = CAPAS[s];
   $("#stageTag").innerHTML = s === 3 ? `<span class="ex">¡</span>${FLAVORS[active].name}<span class="ex">!</span>` : `${c.n} · ${c.title}`;
 }
@@ -394,12 +400,12 @@ $("#stepPanels").addEventListener("click", (e) => {
 $("#stepPanels").addEventListener("change", (e) => { if (e.target.id === "heladoToggle") { heladoOn = e.target.checked; syncFicha(); $("#heladoToggle").focus(); } });
 
 function capasMetrics() { const top = capas.offsetTop; const total = capas.offsetHeight - innerHeight; return { top, total }; }
-$("#stepNav").addEventListener("click", (e) => {
+stepNav.addEventListener("click", (e) => {
   const b = e.target.closest("button[data-step]"); if (!b) return;
   const i = +b.dataset.step;
   if (flowMQ.matches) {
-    const panel = $$(".step")[i];
-    const offset = $("#stage").getBoundingClientRect().height + $("#stepNav").offsetHeight + 80 + 12;
+    const panel = cachedStepEls[i];
+    const offset = stage.getBoundingClientRect().height + stepNav.offsetHeight + 80 + 12;
     scrollTo({ top: panel.getBoundingClientRect().top + scrollY - offset, behavior: reduceMotion ? "auto" : "smooth" });
     return;
   }
@@ -424,22 +430,41 @@ function rain() {
   }
 }
 
-const flowMQ = matchMedia("(max-width: 960px)");
-function flowThreshold() { return $("#stage").getBoundingClientRect().bottom + $("#stepNav").offsetHeight + 40; }
+function flowThreshold() {
+  return stage.getBoundingClientRect().bottom + stepNav.offsetHeight + 40;
+}
+
 function onScroll() {
-  const { top, total } = capasMetrics();
-  const p = Math.min(1, Math.max(0, (scrollY - top) / total));
-  let s;
-  if (flowMQ.matches) {
-    const th = flowThreshold(); s = 0;
-    $$(".step").forEach((el, i) => { if (el.getBoundingClientRect().top < th) s = i; });
-  } else s = Math.min(3, Math.floor(p * 4.2));
-  setStep(s);
-  $("#capasProgress").style.transform = "scaleX(" + p + ")";
-  if (p >= 0.985 && !rained) { rained = true; rain(); }
-  if (p < 0.8) rained = false;
+  if (scrollRaf) return;
+  scrollRaf = requestAnimationFrame(() => {
+    scrollRaf = 0;
+    const { top, total } = capasMetrics();
+    const p = total > 0 ? Math.min(1, Math.max(0, (scrollY - top) / total)) : 0;
+    let s;
+    if (flowMQ.matches) {
+      const th = flowThreshold();
+      s = 0;
+      for (let i = 0; i < cachedStepEls.length; i++) {
+        if (cachedStepEls[i].getBoundingClientRect().top < th) s = i;
+      }
+    } else {
+      s = Math.min(3, Math.floor(p * 4.2));
+      capasProgress.style.transform = "scaleX(" + p + ")";
+    }
+    setStep(s);
+    if (p >= 0.985 && !rained) { rained = true; rain(); }
+    if (p < 0.8) rained = false;
+  });
 }
 addEventListener("scroll", onScroll, { passive: true });
+
+/* Pausa bob/spin cuando Capas no está a la vista (menos trabajo de compositor en iOS) */
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(([entry]) => {
+    capas.classList.toggle("is-anim-paused", !entry.isIntersecting);
+  }, { rootMargin: "80px 0px" });
+  io.observe(capas);
+}
 
 /* =========================================================
    3 · LA CARTA
